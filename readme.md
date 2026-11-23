@@ -6,7 +6,7 @@ A Django web application that calculates a user's daily calorie and macronutrien
 > **Focus of this project:** design quality, not feature count. The feature set is deliberately small so the effort goes into architecture, design patterns, SOLID and GRASP principles, and non-functional requirements.
 
 **Team:** _Abdul Hadi (lead), Member 1, Member 2, Member 3_
-
+check
 **Stack:** Python, Django, Django templates, SQLite (dev), PostgreSQL (final demo)
 
 ---
