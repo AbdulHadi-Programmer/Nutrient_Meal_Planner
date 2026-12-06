@@ -1,0 +1,82 @@
+
+/* Mellow Meals - Cozy Theme */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #F7F3EA;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    color: #34483B;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+    color: #34483B;
+    text-align: center;
+}
+
+p {
+    font-size: 16px;
+    margin-bottom: 22px;
+    text-align: center;
+    color: #647263;
+}
+
+form {
+    background-color: #FFFFFF;
+    padding: 35px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 8px 25px rgba(52, 72, 59, 0.10);
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 16px;
+    border: 1px solid #D8DFD2;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #A8B89A;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background-color: #34483B;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #A8B89A;
+    color: #34483B;
+}
+
+a {
+    color: #C87955;
+    font-weight: 600;
+}
+
+a:hover {
+    color: #34483B;
+}
