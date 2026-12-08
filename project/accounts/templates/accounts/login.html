@@ -1,0 +1,59 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Login | Mellow Meals{% endblock %}
+{% block body_class %}auth-page meal-auth-page{% endblock %}
+
+{% block content %}
+<section class="meal-auth" aria-label="Log in">
+    <div class="meal-stage">
+        <img
+            class="meal-wreath"
+            src="{% static 'accounts/images/auth-meal-wreath.jpg' %}"
+            alt=""
+            aria-hidden="true"
+        >
+
+        {% include 'accounts/partials/meal_chips.html' %}
+
+        <div class="auth-center">
+            <p class="brand-title">Mellow Meals</p>
+            <h1>Welcome back</h1>
+            <p class="auth-lead">Log in from the heart of your meal plan.</p>
+
+            <form method="post" novalidate data-interactive>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="field{% if form.username.value %} has-value{% endif %}">
+                    <label class="float-label" for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                    <p class="field-error">{{ form.username.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="field has-toggle{% if form.password.value %} has-value{% endif %}">
+                    <label class="float-label" for="{{ form.password.id_for_label }}">Password</label>
+                    {{ form.password }}
+                    <button type="button" class="password-toggle" data-password-toggle="{{ form.password.id_for_label }}" aria-pressed="false">Show</button>
+                    {% if form.password.errors %}
+                    <p class="field-error">{{ form.password.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="auth-actions">
+                    <a href="{% url 'password_reset' %}">Forgot password?</a>
+                </div>
+
+                <button type="submit">Log in</button>
+            </form>
+
+            <p class="auth-switch">Don't have an account?<a href="{% url 'signup' %}">Sign up</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}
