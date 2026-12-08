@@ -1,0 +1,132 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Mellow Meals{% endblock %}
+{% block body_class %}app-shell dashboard-page{% endblock %}
+
+{% block content %}
+<div class="app-backdrop" aria-hidden="true">
+    <img src="{% static 'accounts/images/dashboard-bg.jpg' %}" alt="">
+</div>
+
+<div class="dash-floaters" aria-hidden="true">
+    <img class="floater f1" src="{% static 'accounts/images/fruit-avocado.jpg' %}" alt="">
+    <img class="floater f2" src="{% static 'accounts/images/fruit-berries.jpg' %}" alt="">
+    <img class="floater f3" src="{% static 'accounts/images/fruit-lemon.jpg' %}" alt="">
+    <img class="floater f4" src="{% static 'accounts/images/fruit-apple.jpg' %}" alt="">
+    <img class="floater f5" src="{% static 'accounts/images/fruit-orange.jpg' %}" alt="">
+    <img class="floater f6" src="{% static 'accounts/images/fruit-kiwi.jpg' %}" alt="">
+</div>
+
+<section class="dash-shell">
+    <header class="dash-hero glass-card">
+        <div class="dash-hero-copy">
+            <p class="eyebrow">Your space</p>
+            <h1>Hello, {{ user.username }}</h1>
+            <p class="lede">Track your profile details, goals and readiness for meal planning.</p>
+        </div>
+
+        <div class="progress-ring" style="--pct: {{ completion_pct }};" data-progress="{{ completion_pct }}">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-value" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="progress-ring-label">
+                <strong>{{ completion_pct }}%</strong>
+                <span>complete</span>
+            </div>
+        </div>
+    </header>
+
+    {% if profile.is_complete %}
+    <div class="dash-grid">
+        <article class="detail-card is-open">
+            <span class="detail-icon goal">G</span>
+            <span class="label">Goal</span>
+            <strong>{{ profile.get_goal_display }}</strong>
+            <span class="detail-extra">
+                {% if profile.target_rate %}
+                Target pace: {{ profile.target_rate }} kg / week
+                {% else %}
+                Add a weekly target rate in your profile for finer planning.
+                {% endif %}
+            </span>
+        </article>
+
+        <article class="detail-card is-open">
+            <span class="detail-icon activity">A</span>
+            <span class="label">Activity</span>
+            <strong>{{ profile.get_activity_level_display }}</strong>
+            <span class="detail-extra">This level helps estimate daily calorie needs once nutrition is connected.</span>
+        </article>
+
+        <article class="detail-card is-open">
+            <span class="detail-icon diet">D</span>
+            <span class="label">Diet</span>
+            <strong>{{ profile.get_dietary_preference_display }}</strong>
+            <span class="detail-extra">Meal plans will respect this preference when the planner module is merged.</span>
+        </article>
+
+        <article class="detail-card is-open">
+            <span class="detail-icon body">B</span>
+            <span class="label">Body</span>
+            <strong>{{ profile.weight_kg }} kg · {{ profile.height_cm }} cm</strong>
+            <span class="detail-extra">Age {{ profile.age }}{% if profile.sex %} · {{ profile.get_sex_display }}{% endif %}{% if bmi %} · BMI {{ bmi }} ({{ bmi_label }}){% endif %}</span>
+        </article>
+    </div>
+
+    {% if bmi %}
+    <article class="insight-card glass-card">
+        <div>
+            <p class="eyebrow">Quick insight</p>
+            <h2>BMI snapshot: {{ bmi }}</h2>
+            <p>{{ bmi_label }}. This is a simple estimate from height and weight — not medical advice.</p>
+        </div>
+        <div class="bmi-meter" aria-hidden="true">
+            <span class="bmi-fill" style="--bmi: {{ bmi }};"></span>
+        </div>
+    </article>
+    {% endif %}
+
+    {% else %}
+    <div class="callout glass-card incomplete-callout">
+        <div>
+            <p class="eyebrow">Next step</p>
+            <h2>Finish your profile</h2>
+            <p>Missing: {{ missing_fields|join:", " }}.</p>
+        </div>
+        <a class="button" href="{% url 'profile' %}">Complete profile</a>
+    </div>
+    {% endif %}
+
+    <div class="dash-actions glass-card">
+        <div>
+            <p class="eyebrow">Actions</p>
+            <h2>Keep things current</h2>
+            <p class="muted-inline">Update details anytime. Nutrition and meal tools will plug in here next.</p>
+        </div>
+        <div class="action-row">
+            <a class="button" href="{% url 'profile' %}">Edit profile</a>
+            <a class="button button-secondary" href="{% url 'password_reset' %}">Reset password</a>
+        </div>
+    </div>
+
+    <div class="coming-grid">
+        <article class="coming-card">
+            <span class="coming-tag">Soon</span>
+            <h3>Meal planning</h3>
+            <p>Daily breakfast, lunch, dinner and snacks matched to your targets.</p>
+        </article>
+        <article class="coming-card">
+            <span class="coming-tag">Soon</span>
+            <h3>Food tracking</h3>
+            <p>Log meals and compare intake against calories and macros.</p>
+        </article>
+        <article class="coming-card">
+            <span class="coming-tag">Soon</span>
+            <h3>Progress tips</h3>
+            <p>Friendly nudges when you drift over or under your daily goals.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

@@ -9,3 +9,8 @@ __pycache__/
 # Local databases & environment secrets
 db.sqlite3
 .env
+
+# OS / editor junk
+.DS_Store
+**/.DS_Store
+logo.png
