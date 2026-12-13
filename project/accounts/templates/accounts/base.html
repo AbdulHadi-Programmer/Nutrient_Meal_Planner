@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mellow Meals{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}?v=8">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    {% if user.is_authenticated %}
+    <header class="topbar">
+        <a class="brand" href="{% url 'dashboard' %}">
+            <span class="brand-mark" aria-hidden="true">MM</span>
+            <span>Mellow Meals</span>
+        </a>
+        {% include 'accounts/partials/nav_fruits.html' %}
+        <nav class="topnav" aria-label="Account">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'profile' %}">Profile</a>
+            <form action="{% url 'logout' %}" method="post" class="inline-form">
+                {% csrf_token %}
+                <button type="submit" class="linkish">Log out</button>
+            </form>
+        </nav>
+    </header>
+    {% endif %}
+
+    <main class="page">
+        {% if messages %}
+        <div class="flash-stack" role="status">
+            {% for message in messages %}
+            <p class="flash flash-{{ message.tags|default:'info' }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{% static 'accounts/auth.js' %}?v=8" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

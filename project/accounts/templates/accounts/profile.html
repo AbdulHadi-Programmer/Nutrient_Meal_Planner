@@ -1,0 +1,59 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Profile | Mellow Meals{% endblock %}
+{% block body_class %}app-shell dashboard-page{% endblock %}
+
+{% block content %}
+<div class="app-backdrop" aria-hidden="true">
+    <img src="{% static 'accounts/images/dashboard-bg.jpg' %}" alt="">
+</div>
+
+<section class="dash-shell">
+    <header class="dash-hero glass-card">
+        <div class="dash-hero-copy">
+            <p class="eyebrow">Profile details</p>
+            <h1>Your profile</h1>
+            <p class="lede">Update body stats, fitness goals and dietary preferences. Click a section chip to jump.</p>
+        </div>
+        <div class="profile-jump">
+            <button type="button" class="jump-chip is-active" data-jump="body">Body</button>
+            <button type="button" class="jump-chip" data-jump="goals">Goals</button>
+        </div>
+    </header>
+
+    <div class="glass-card profile-panel">
+        <form method="post" class="profile-form" novalidate data-interactive>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="form-grid">
+                <p class="section-label" id="section-body">Body details</p>
+                {% for field in form %}
+                    {% if field.name == 'activity_level' %}
+                    <p class="section-label" id="section-goals">Goals & preferences</p>
+                    {% endif %}
+                    <div class="field interactive-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                        <p class="help">{{ field.help_text }}</p>
+                        {% endif %}
+                        {% if field.errors %}
+                        <p class="field-error">{{ field.errors|striptags }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="action-row">
+                <button type="submit">Save profile</button>
+                <a class="button button-secondary" href="{% url 'dashboard' %}">Back to dashboard</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
