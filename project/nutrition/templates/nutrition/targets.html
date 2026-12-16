@@ -1,0 +1,106 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Daily targets | Mellow Meals{% endblock %}
+{% block body_class %}app-shell dashboard-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'nutrition/nutrition.css' %}">{% endblock %}
+
+{% block content %}
+<div class="app-backdrop" aria-hidden="true">
+    <img src="{% static 'accounts/images/dashboard-bg.jpg' %}" alt="">
+</div>
+
+<section class="dash-shell">
+    <header class="dash-hero glass-card">
+        <div class="dash-hero-copy">
+            <p class="eyebrow">Nutrition</p>
+            <h1>Your daily targets</h1>
+            <p class="lede">Calories and macros worked out from your profile and goal.</p>
+        </div>
+    </header>
+
+    {% if targets %}
+    <div class="dash-grid">
+        <article class="detail-card is-open">
+            <span class="detail-icon goal">K</span>
+            <span class="label">Calories</span>
+            <strong>{{ targets.calories }} kcal</strong>
+            <span class="detail-extra">Goal: {{ profile.get_goal_display }}</span>
+        </article>
+        <article class="detail-card is-open">
+            <span class="detail-icon activity">P</span>
+            <span class="label">Protein</span>
+            <strong>{{ targets.protein_g }} g</strong>
+            <span class="detail-extra">{{ targets.protein_pct }}% of macro calories</span>
+        </article>
+        <article class="detail-card is-open">
+            <span class="detail-icon diet">C</span>
+            <span class="label">Carbs</span>
+            <strong>{{ targets.carbs_g }} g</strong>
+            <span class="detail-extra">{{ targets.carbs_pct }}% of macro calories</span>
+        </article>
+        <article class="detail-card is-open">
+            <span class="detail-icon body">F</span>
+            <span class="label">Fat</span>
+            <strong>{{ targets.fat_g }} g</strong>
+            <span class="detail-extra">{{ targets.fat_pct }}% of macro calories</span>
+        </article>
+    </div>
+
+    <article class="insight-card glass-card">
+        <div>
+            <p class="eyebrow">How we got here</p>
+            <h2>BMR {{ targets.bmr }} kcal &middot; TDEE {{ targets.tdee }} kcal</h2>
+            <p>BMR is what your body burns at rest. TDEE adds your activity level. Your target then adjusts TDEE for your goal.</p>
+            <div class="macro-bar" aria-hidden="true">
+                <span class="macro-protein" style="width: {{ targets.protein_pct }}%"></span>
+                <span class="macro-carbs" style="width: {{ targets.carbs_pct }}%"></span>
+                <span class="macro-fat" style="width: {{ targets.fat_pct }}%"></span>
+            </div>
+            <div class="macro-legend">
+                <span><i class="macro-protein"></i>Protein</span>
+                <span><i class="macro-carbs"></i>Carbs</span>
+                <span><i class="macro-fat"></i>Fat</span>
+            </div>
+        </div>
+    </article>
+
+    {% if targets.notes %}
+    <div class="callout glass-card">
+        <div>
+            <p class="eyebrow">Safety limit applied</p>
+            <ul class="target-notes">
+                {% for note in targets.notes %}<li>{{ note }}</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="callout glass-card incomplete-callout">
+        <div>
+            <p class="eyebrow">Next step</p>
+            <h2>We can't calculate yet</h2>
+            <p>{{ problem }}</p>
+        </div>
+        <a class="button" href="{% url 'profile' %}">Update profile</a>
+    </div>
+    {% endif %}
+
+    <div class="dash-actions glass-card">
+        <div>
+            <p class="eyebrow">Formula</p>
+            <h2>Compare calculation methods</h2>
+            <p class="muted-inline">Targets are estimates from published formulas, not medical or dietary advice.</p>
+        </div>
+        <div class="action-row">
+            <div class="formula-switch">
+                {% for key, label in formulas.items %}
+                <a class="button{% if key != formula %} button-secondary{% endif %}" href="?formula={{ key }}">{{ label }}</a>
+                {% endfor %}
+            </div>
+            <a class="button button-secondary" href="{% url 'dashboard' %}">Back to dashboard</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

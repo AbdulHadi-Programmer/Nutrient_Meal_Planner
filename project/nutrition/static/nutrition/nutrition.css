@@ -1,0 +1,32 @@
+/* Only what her style.css does not already cover. */
+.macro-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:rgba(0,0,0,.08);margin:14px 0 10px}
+.macro-bar span{display:block;height:100%}
+.macro-protein{background:#d1495b}
+.macro-carbs{background:#edae49}
+.macro-fat{background:#66a182}
+.macro-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem}
+.macro-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.formula-switch{display:flex;gap:10px;flex-wrap:wrap}
+.target-notes{margin:0;padding-left:1.1em}
+/* Only what her style.css does not already cover. */
+.macro-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:rgba(0,0,0,.08);margin:14px 0 10px}
+.macro-bar span{display:block;height:100%}
+.macro-protein{background:#d1495b}
+.macro-carbs{background:#edae49}
+.macro-fat{background:#66a182}
+.macro-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem}
+.macro-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.formula-switch{display:flex;gap:10px;flex-wrap:wrap}
+.target-notes{margin:0;padding-left:1.1em}
+
+/* Landing page */
+.landing-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:6px 4px 18px}
+.landing-bar nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.landing-bar nav a:not(.button){text-decoration:none;font-weight:500}
+.landing-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.landing-title{margin:40px 0 14px}
+.landing-note{font-size:.85rem;text-align:center;opacity:.75;margin:28px 0 8px}
+
+/* Safety note: own padding so it matches the other cards */
+.safety-note{padding:26px 36px}
+.safety-note .target-notes{margin:8px 0 0;padding-left:1.2em}

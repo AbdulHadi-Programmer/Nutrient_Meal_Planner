@@ -1,5 +1,6 @@
 {% extends 'accounts/base.html' %}
 {% load static %}
+{% load nutrition_tags %}
 
 {% block title %}Dashboard | Mellow Meals{% endblock %}
 {% block body_class %}app-shell dashboard-page{% endblock %}
@@ -57,7 +58,7 @@
             <span class="detail-icon activity">A</span>
             <span class="label">Activity</span>
             <strong>{{ profile.get_activity_level_display }}</strong>
-            <span class="detail-extra">This level helps estimate daily calorie needs once nutrition is connected.</span>
+            <span class="detail-extra">This level is used to estimate your daily calorie needs.</span>
         </article>
 
         <article class="detail-card is-open">
@@ -74,6 +75,18 @@
             <span class="detail-extra">Age {{ profile.age }}{% if profile.sex %} · {{ profile.get_sex_display }}{% endif %}{% if bmi %} · BMI {{ bmi }} ({{ bmi_label }}){% endif %}</span>
         </article>
     </div>
+
+    {% daily_targets profile as targets %}
+    {% if targets %}
+    <article class="insight-card glass-card">
+        <div>
+            <p class="eyebrow">Your daily targets</p>
+            <h2>{{ targets.calories }} kcal a day</h2>
+            <p>Protein {{ targets.protein_g }} g · Carbs {{ targets.carbs_g }} g · Fat {{ targets.fat_g }} g</p>
+            <a class="button" href="{% url 'targets' %}">See full breakdown</a>
+        </div>
+    </article>
+    {% endif %}
 
     {% if bmi %}
     <article class="insight-card glass-card">
@@ -103,10 +116,11 @@
         <div>
             <p class="eyebrow">Actions</p>
             <h2>Keep things current</h2>
-            <p class="muted-inline">Update details anytime. Nutrition and meal tools will plug in here next.</p>
+            <p class="muted-inline">Update details anytime. Your daily targets recalculate automatically.</p>
         </div>
         <div class="action-row">
-            <a class="button" href="{% url 'profile' %}">Edit profile</a>
+            <a class="button" href="{% url 'targets' %}">Daily targets</a>
+            <a class="button button-secondary" href="{% url 'profile' %}">Edit profile</a>
             <a class="button button-secondary" href="{% url 'password_reset' %}">Reset password</a>
         </div>
     </div>
