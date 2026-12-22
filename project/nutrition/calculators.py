@@ -1,4 +1,7 @@
-"""BMR strategies (Strategy pattern) and the target calculator."""
+"""Business logic layer: BMR strategies (Strategy pattern) and NutritionCalculator.
+
+Method names follow the class diagram: calculateBMR, calculateTDEE,
+calculateDailyCalories, calculateMacros (written in Python snake_case)."""
 from abc import ABC, abstractmethod
 
 from .domain import (
@@ -6,7 +9,8 @@ from .domain import (
     MIN_CALORIES, BodyMetrics, Goal, Sex, Targets,
 )
 
-PROTEIN_G_PER_KG = {Goal.LOSE: 2.0, Goal.MAINTAIN: 1.6, Goal.GAIN: 1.8}
+# Design rules, pending supervisor approval (see RULES.md)
+PROTEIN_G_PER_KG = {Goal.LOSE: 1.8, Goal.MAINTAIN: 1.6, Goal.GAIN: 1.6}
 FAT_SHARE_OF_CALORIES = 0.25
 
 
@@ -36,28 +40,34 @@ class HarrisBenedict(BMRStrategy):
         return 447.593 + 9.247 * m.weight_kg + 3.098 * m.height_cm - 4.330 * m.age
 
 
-class TargetCalculator:
+class NutritionCalculator:
     """Depends on the BMRStrategy abstraction, not on a formula."""
 
     def __init__(self, bmr_strategy: BMRStrategy):
         self.bmr_strategy = bmr_strategy
 
-    def calculate(self, m: BodyMetrics) -> Targets:
-        bmr = self.bmr_strategy.bmr(m)
-        tdee = bmr * ACTIVITY_MULTIPLIERS[m.activity]
-        notes = []
+    def calculate_bmr(self, m: BodyMetrics) -> float:
+        return self.bmr_strategy.bmr(m)
 
-        daily_change = m.weekly_rate_kg * KCAL_PER_KG / 7
+    def calculate_tdee(self, m: BodyMetrics) -> float:
+        return self.calculate_bmr(m) * ACTIVITY_MULTIPLIERS[m.activity]
+
+    def calculate_daily_calories(self, m: BodyMetrics):
+        """Returns (calories, notes). Applies the goal and the safety limits."""
+        tdee = self.calculate_tdee(m)
+        notes = []
+        change = m.weekly_rate_kg * KCAL_PER_KG / 7
+
         if m.goal == Goal.LOSE:
-            if daily_change > MAX_DAILY_DEFICIT:
-                daily_change = MAX_DAILY_DEFICIT
+            if change > MAX_DAILY_DEFICIT:
+                change = MAX_DAILY_DEFICIT
                 notes.append("Deficit limited to a safe maximum.")
-            calories = tdee - daily_change
+            calories = tdee - change
         elif m.goal == Goal.GAIN:
-            if daily_change > MAX_DAILY_SURPLUS:
-                daily_change = MAX_DAILY_SURPLUS
+            if change > MAX_DAILY_SURPLUS:
+                change = MAX_DAILY_SURPLUS
                 notes.append("Surplus limited to a safe maximum.")
-            calories = tdee + daily_change
+            calories = tdee + change
         else:
             calories = tdee
 
@@ -65,12 +75,21 @@ class TargetCalculator:
         if calories < floor:
             calories = floor
             notes.append(f"Calories raised to the minimum safe level of {floor} kcal.")
+        return calories, notes
 
+    def calculate_macros(self, m: BodyMetrics, calories: float):
+        """Returns (protein_g, carbs_g, fat_g). Protein by body weight, fat by
+        share of calories, carbohydrate fills the remainder."""
         protein = round(m.weight_kg * PROTEIN_G_PER_KG[m.goal])
         fat = round(calories * FAT_SHARE_OF_CALORIES / 9)
         carbs = max(0, round((calories - protein * 4 - fat * 9) / 4))
+        return protein, carbs, fat
 
+    def calculate_targets(self, m: BodyMetrics) -> Targets:
+        calories, notes = self.calculate_daily_calories(m)
+        protein, carbs, fat = self.calculate_macros(m, calories)
         return Targets(
             calories=round(calories), protein_g=protein, carbs_g=carbs, fat_g=fat,
-            bmr=round(bmr), tdee=round(tdee), notes=tuple(notes),
+            bmr=round(self.calculate_bmr(m)), tdee=round(self.calculate_tdee(m)),
+            notes=tuple(notes),
         )

@@ -1,9 +1,9 @@
 import unittest
 
-from nutrition.domain import ActivityLevel, BodyMetrics, Goal, Sex # type: ignore
-from nutrition.calculators import HarrisBenedict, MifflinStJeor # type: ignore
-from nutrition.factories import build_calculator, get_bmr_strategy # type: ignore
-from nutrition.services import TargetService # type: ignore
+from nutrition.domain import ActivityLevel, BodyMetrics, Goal, Sex
+from nutrition.calculators import HarrisBenedict, MifflinStJeor
+from nutrition.factories import build_calculator, get_bmr_strategy
+from nutrition.services import TargetService
 
 
 def man(goal=Goal.MAINTAIN, rate=0.5, weight=80):
@@ -30,31 +30,41 @@ class TargetTests(unittest.TestCase):
         self.calc = build_calculator("mifflin")
 
     def test_maintain_equals_tdee(self):
-        t = self.calc.calculate(man())
+        t = self.calc.calculate_targets(man())
         self.assertEqual(t.tdee, 2759)       # 1780 x 1.55
         self.assertEqual(t.calories, 2759)
 
     def test_lose_applies_deficit(self):
-        t = self.calc.calculate(man(Goal.LOSE, rate=0.5))
+        t = self.calc.calculate_targets(man(Goal.LOSE, rate=0.5))
         self.assertEqual(t.calories, 2209)   # 2759 - 550
-        self.assertEqual(t.protein_g, 160)   # 2.0 g/kg x 80
+        self.assertEqual(t.protein_g, 144)   # 1.8 g/kg x 80
 
     def test_gain_applies_surplus(self):
-        t = self.calc.calculate(man(Goal.GAIN, rate=0.25))
+        t = self.calc.calculate_targets(man(Goal.GAIN, rate=0.25))
         self.assertEqual(t.calories, round(2759 + 0.25 * 7700 / 7))
 
+    def test_normal_gain_rate_has_no_safety_note(self):
+        t = self.calc.calculate_targets(man(Goal.GAIN, rate=0.5))   # 550 kcal, under the cap
+        self.assertEqual(t.calories, round(2759 + 550))
+        self.assertFalse(t.notes)
+
+    def test_surplus_is_capped(self):
+        t = self.calc.calculate_targets(man(Goal.GAIN, rate=1.0))   # would be 1100
+        self.assertEqual(t.calories, 2759 + 700)
+        self.assertTrue(t.notes)
+
     def test_deficit_is_capped(self):
-        t = self.calc.calculate(man(Goal.LOSE, rate=1.0))   # would be 1100
+        t = self.calc.calculate_targets(man(Goal.LOSE, rate=1.0))   # would be 1100
         self.assertEqual(t.calories, 2759 - 1000)
         self.assertTrue(t.notes)
 
     def test_calorie_floor(self):
-        t = self.calc.calculate(woman(Goal.LOSE, rate=1.0, weight=40))
+        t = self.calc.calculate_targets(woman(Goal.LOSE, rate=1.0, weight=40))
         self.assertEqual(t.calories, 1200)
         self.assertTrue(t.notes)
 
     def test_macros_add_up_to_calories(self):
-        t = self.calc.calculate(man(Goal.LOSE))
+        t = self.calc.calculate_targets(man(Goal.LOSE))
         total = t.protein_g * 4 + t.carbs_g * 4 + t.fat_g * 9
         self.assertAlmostEqual(total, t.calories, delta=8)  # rounding only
 

@@ -8,7 +8,6 @@ class Profile(models.Model):
     class Sex(models.TextChoices):
         MALE = 'M', 'Male'
         FEMALE = 'F', 'Female'
-        OTHER = 'O', 'Other'
 
     class ActivityLevel(models.TextChoices):
         SEDENTARY = 'sedentary', 'Sedentary (little or no exercise)'
