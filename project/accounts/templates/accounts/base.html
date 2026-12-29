@@ -18,6 +18,7 @@
         {% include 'accounts/partials/nav_fruits.html' %}
         <nav class="topnav" aria-label="Account">
             <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'tracking:food_diary' %}">Food diary</a>
             <a href="{% url 'profile' %}">Profile</a>
             <form action="{% url 'logout' %}" method="post" class="inline-form">
                 {% csrf_token %}
