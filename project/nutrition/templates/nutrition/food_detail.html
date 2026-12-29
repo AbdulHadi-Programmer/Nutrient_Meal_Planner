@@ -1,0 +1,88 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}{{ food.name }} | Mellow Meals{% endblock %}
+{% block body_class %}app-shell dashboard-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'nutrition/nutrition.css' %}">{% endblock %}
+
+{% block content %}
+<div class="app-backdrop" aria-hidden="true">
+    <img src="{% static 'accounts/images/dashboard-bg.jpg' %}" alt="">
+</div>
+
+<section class="dash-shell">
+    <header class="dash-hero glass-card">
+        <div class="dash-hero-copy">
+            <p class="eyebrow">{{ food.get_category_display }}</p>
+            <h1>{{ food.name }}</h1>
+            <p class="lede">Values below are for {{ food.serving_size|floatformat:"-2" }} {{ food.serving_unit }}.</p>
+            <p class="food-tags">
+                {% if food.is_vegan %}Vegan{% elif food.is_vegetarian %}Vegetarian{% endif %}
+                {% if food.is_halal %} &middot; Halal{% endif %}
+                {% if food.is_gluten_free %} &middot; Gluten-free{% endif %}
+            </p>
+        </div>
+    </header>
+
+    <div class="dash-grid">
+        <article class="detail-card is-open">
+            <span class="detail-icon goal">K</span>
+            <span class="label">Calories</span>
+            <strong>{{ food.calories|floatformat:"-1" }} kcal</strong>
+            <span class="detail-extra">per serving</span>
+        </article>
+        <article class="detail-card is-open">
+            <span class="detail-icon activity">P</span>
+            <span class="label">Protein</span>
+            <strong>{{ food.protein|floatformat:"-1" }} g</strong>
+            <span class="detail-extra">per serving</span>
+        </article>
+        <article class="detail-card is-open">
+            <span class="detail-icon diet">C</span>
+            <span class="label">Carbs</span>
+            <strong>{{ food.carbohydrates|floatformat:"-1" }} g</strong>
+            <span class="detail-extra">per serving</span>
+        </article>
+        <article class="detail-card is-open">
+            <span class="detail-icon body">F</span>
+            <span class="label">Fat</span>
+            <strong>{{ food.fat|floatformat:"-1" }} g</strong>
+            <span class="detail-extra">per serving</span>
+        </article>
+    </div>
+
+    <article class="insight-card glass-card">
+        <div>
+            <p class="eyebrow">Calculator</p>
+            <h2>How much are you eating?</h2>
+            <form class="food-search" method="get" action="{% url 'food_detail' food.food_id %}">
+                <input type="number" name="quantity" value="{{ quantity_value }}" step="any" min="0" aria-label="Quantity in {{ food.serving_unit }}">
+                <span class="unit-label">{{ food.serving_unit }}</span>
+                <button type="submit" class="button">Calculate</button>
+            </form>
+            {% if error %}
+            <p class="form-error-inline">{{ error }}</p>
+            {% elif scaled %}
+            <p class="scaled-result">
+                <strong>{{ quantity|floatformat:"-2" }} {{ food.serving_unit }}</strong> gives
+                <strong>{{ scaled.calories }} kcal</strong> &middot;
+                protein {{ scaled.protein }} g &middot;
+                carbs {{ scaled.carbohydrates }} g &middot;
+                fat {{ scaled.fat }} g
+            </p>
+            {% endif %}
+        </div>
+    </article>
+
+    <div class="dash-actions glass-card">
+        <div>
+            <p class="eyebrow">Navigate</p>
+            <h2>Keep looking</h2>
+        </div>
+        <div class="action-row">
+            <a class="button" href="{% url 'food_search' %}">Back to search</a>
+            <a class="button button-secondary" href="{% url 'dashboard' %}">Dashboard</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
