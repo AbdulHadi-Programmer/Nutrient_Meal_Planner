@@ -101,3 +101,14 @@ class StoredTargetTests(TestCase):
     def test_out_of_range_profile_is_ignored(self):
         self.fill(age=5)
         self.assertEqual(self.count(), 0)
+
+
+class SeedFixtureTests(TestCase):
+    """The seed file bypasses Food.clean() when loaded, so check it here."""
+    fixtures = ["foods"]
+
+    def test_fixture_has_enough_valid_foods(self):
+        foods = Food.objects.all()
+        self.assertGreaterEqual(foods.count(), 50)
+        for food in foods:
+            food.full_clean()

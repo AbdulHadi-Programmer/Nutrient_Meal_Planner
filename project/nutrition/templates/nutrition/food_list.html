@@ -1,0 +1,65 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Food search | Mellow Meals{% endblock %}
+{% block body_class %}app-shell dashboard-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'nutrition/nutrition.css' %}">{% endblock %}
+
+{% block content %}
+<div class="app-backdrop" aria-hidden="true">
+    <img src="{% static 'accounts/images/dashboard-bg.jpg' %}" alt="">
+</div>
+
+<section class="dash-shell">
+    <header class="dash-hero glass-card">
+        <div class="dash-hero-copy">
+            <p class="eyebrow">Food database</p>
+            <h1>Search foods</h1>
+            <p class="lede">Look up calories, protein, carbs and fat for any food in the database.</p>
+            <form class="food-search" method="get" action="{% url 'food_search' %}">
+                <input type="search" name="q" value="{{ query }}" placeholder="e.g. rice, chicken, banana" aria-label="Food name" autofocus>
+                <button type="submit" class="button">Search</button>
+            </form>
+        </div>
+    </header>
+
+    <p class="food-count">
+        {% if query %}{{ total }} result{{ total|pluralize }} for &ldquo;{{ query }}&rdquo;{% else %}{{ total }} food{{ total|pluralize }} in the database{% endif %}
+    </p>
+
+    {% if foods %}
+    <div class="dash-grid">
+        {% for food in foods %}
+        <article class="detail-card is-open">
+            <span class="label">{{ food.get_category_display }}</span>
+            <strong><a href="{% url 'food_detail' food.food_id %}">{{ food.name }}</a></strong>
+            <span class="detail-extra">
+                Per {{ food.serving_size|floatformat:"-2" }} {{ food.serving_unit }}:
+                {{ food.calories|floatformat:"-1" }} kcal &middot;
+                P {{ food.protein|floatformat:"-1" }} g &middot;
+                C {{ food.carbohydrates|floatformat:"-1" }} g &middot;
+                F {{ food.fat|floatformat:"-1" }} g
+            </span>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="glass-card safety-note">
+        <p class="eyebrow">No results</p>
+        <h2>Nothing matches &ldquo;{{ query }}&rdquo;</h2>
+        <p>Try a shorter word, or check the spelling.</p>
+    </div>
+    {% endif %}
+
+    <div class="dash-actions glass-card">
+        <div>
+            <p class="eyebrow">Navigate</p>
+            <h2>Back to your space</h2>
+        </div>
+        <div class="action-row">
+            <a class="button button-secondary" href="{% url 'dashboard' %}">Dashboard</a>
+            <a class="button button-secondary" href="{% url 'targets' %}">Daily targets</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

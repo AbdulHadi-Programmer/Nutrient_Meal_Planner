@@ -15,7 +15,7 @@ class FoodRepository:
         return foods
 
     def get(self, food_id):
-        return Food.objects.get(pk=food_id)
+        return Food.objects.filter(pk=food_id).first()
 
 
 class TargetRepository:

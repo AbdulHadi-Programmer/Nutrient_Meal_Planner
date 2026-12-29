@@ -1,0 +1,1136 @@
+[
+ {
+  "model": "nutrition.food",
+  "pk": 1,
+  "fields": {
+   "name": "White rice, cooked",
+   "category": "grains",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "130",
+   "protein": "2.7",
+   "carbohydrates": "28",
+   "fat": "0.3",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 2,
+  "fields": {
+   "name": "Brown rice, cooked",
+   "category": "grains",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "123",
+   "protein": "2.7",
+   "carbohydrates": "25.6",
+   "fat": "1.0",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 3,
+  "fields": {
+   "name": "Chapati (roti), whole wheat",
+   "category": "grains",
+   "serving_size": "1",
+   "serving_unit": "piece",
+   "calories": "119",
+   "protein": "3.8",
+   "carbohydrates": "18.4",
+   "fat": "3.0",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": false
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 4,
+  "fields": {
+   "name": "White bread slice",
+   "category": "grains",
+   "serving_size": "1",
+   "serving_unit": "piece",
+   "calories": "80",
+   "protein": "2.7",
+   "carbohydrates": "14.7",
+   "fat": "1.0",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": false
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 5,
+  "fields": {
+   "name": "Rolled oats, dry",
+   "category": "grains",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "389",
+   "protein": "16.9",
+   "carbohydrates": "66.3",
+   "fat": "6.9",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": false
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 6,
+  "fields": {
+   "name": "Pasta, cooked",
+   "category": "grains",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "158",
+   "protein": "5.8",
+   "carbohydrates": "30.9",
+   "fat": "0.9",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": false
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 7,
+  "fields": {
+   "name": "Potato, boiled",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "87",
+   "protein": "1.9",
+   "carbohydrates": "20.1",
+   "fat": "0.1",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 8,
+  "fields": {
+   "name": "Chicken breast, cooked",
+   "category": "protein",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "165",
+   "protein": "31",
+   "carbohydrates": "0",
+   "fat": "3.6",
+   "is_vegetarian": false,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 9,
+  "fields": {
+   "name": "Chicken thigh, cooked",
+   "category": "protein",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "209",
+   "protein": "26",
+   "carbohydrates": "0",
+   "fat": "10.9",
+   "is_vegetarian": false,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 10,
+  "fields": {
+   "name": "Beef mince (85% lean), cooked",
+   "category": "protein",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "250",
+   "protein": "25.9",
+   "carbohydrates": "0",
+   "fat": "15.4",
+   "is_vegetarian": false,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 11,
+  "fields": {
+   "name": "Lamb, cooked",
+   "category": "protein",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "294",
+   "protein": "25",
+   "carbohydrates": "0",
+   "fat": "21",
+   "is_vegetarian": false,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 12,
+  "fields": {
+   "name": "Egg, boiled (1 large)",
+   "category": "protein",
+   "serving_size": "1",
+   "serving_unit": "piece",
+   "calories": "78",
+   "protein": "6.3",
+   "carbohydrates": "0.6",
+   "fat": "5.3",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 13,
+  "fields": {
+   "name": "Salmon, cooked",
+   "category": "protein",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "206",
+   "protein": "22.1",
+   "carbohydrates": "0",
+   "fat": "12.4",
+   "is_vegetarian": false,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 14,
+  "fields": {
+   "name": "Tuna, canned in water",
+   "category": "protein",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "116",
+   "protein": "25.5",
+   "carbohydrates": "0",
+   "fat": "0.8",
+   "is_vegetarian": false,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 15,
+  "fields": {
+   "name": "Cod, cooked",
+   "category": "protein",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "105",
+   "protein": "22.8",
+   "carbohydrates": "0",
+   "fat": "0.9",
+   "is_vegetarian": false,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 16,
+  "fields": {
+   "name": "Shrimp, cooked",
+   "category": "protein",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "99",
+   "protein": "24",
+   "carbohydrates": "0.2",
+   "fat": "0.3",
+   "is_vegetarian": false,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 17,
+  "fields": {
+   "name": "Lentils (daal), boiled",
+   "category": "legumes",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "116",
+   "protein": "9",
+   "carbohydrates": "20.1",
+   "fat": "0.4",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 18,
+  "fields": {
+   "name": "Chickpeas, boiled",
+   "category": "legumes",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "164",
+   "protein": "8.9",
+   "carbohydrates": "27.4",
+   "fat": "2.6",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 19,
+  "fields": {
+   "name": "Kidney beans (rajma), boiled",
+   "category": "legumes",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "127",
+   "protein": "8.7",
+   "carbohydrates": "22.8",
+   "fat": "0.5",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 20,
+  "fields": {
+   "name": "Mung beans, boiled",
+   "category": "legumes",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "105",
+   "protein": "7.0",
+   "carbohydrates": "19.2",
+   "fat": "0.4",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 21,
+  "fields": {
+   "name": "Black beans, boiled",
+   "category": "legumes",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "132",
+   "protein": "8.9",
+   "carbohydrates": "23.7",
+   "fat": "0.5",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 22,
+  "fields": {
+   "name": "Tofu, firm",
+   "category": "legumes",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "144",
+   "protein": "17.3",
+   "carbohydrates": "2.8",
+   "fat": "8.7",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 23,
+  "fields": {
+   "name": "Whole milk",
+   "category": "dairy",
+   "serving_size": "100",
+   "serving_unit": "ml",
+   "calories": "61",
+   "protein": "3.2",
+   "carbohydrates": "4.8",
+   "fat": "3.3",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 24,
+  "fields": {
+   "name": "Low-fat milk (2%)",
+   "category": "dairy",
+   "serving_size": "100",
+   "serving_unit": "ml",
+   "calories": "50",
+   "protein": "3.3",
+   "carbohydrates": "4.8",
+   "fat": "2.0",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 25,
+  "fields": {
+   "name": "Plain yogurt (whole milk)",
+   "category": "dairy",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "61",
+   "protein": "3.5",
+   "carbohydrates": "4.7",
+   "fat": "3.3",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 26,
+  "fields": {
+   "name": "Greek yogurt, nonfat",
+   "category": "dairy",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "59",
+   "protein": "10.2",
+   "carbohydrates": "3.6",
+   "fat": "0.4",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 27,
+  "fields": {
+   "name": "Paneer",
+   "category": "dairy",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "265",
+   "protein": "18.3",
+   "carbohydrates": "1.2",
+   "fat": "20.8",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 28,
+  "fields": {
+   "name": "Cheddar cheese",
+   "category": "dairy",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "403",
+   "protein": "24.9",
+   "carbohydrates": "1.3",
+   "fat": "33.1",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 29,
+  "fields": {
+   "name": "Butter",
+   "category": "dairy",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "717",
+   "protein": "0.9",
+   "carbohydrates": "0.1",
+   "fat": "81.1",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 30,
+  "fields": {
+   "name": "Banana",
+   "category": "fruit",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "89",
+   "protein": "1.1",
+   "carbohydrates": "22.8",
+   "fat": "0.3",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 31,
+  "fields": {
+   "name": "Apple",
+   "category": "fruit",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "52",
+   "protein": "0.3",
+   "carbohydrates": "13.8",
+   "fat": "0.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 32,
+  "fields": {
+   "name": "Orange",
+   "category": "fruit",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "47",
+   "protein": "0.9",
+   "carbohydrates": "11.8",
+   "fat": "0.1",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 33,
+  "fields": {
+   "name": "Mango",
+   "category": "fruit",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "60",
+   "protein": "0.8",
+   "carbohydrates": "15",
+   "fat": "0.4",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 34,
+  "fields": {
+   "name": "Dates (Medjool)",
+   "category": "fruit",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "277",
+   "protein": "1.8",
+   "carbohydrates": "75",
+   "fat": "0.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 35,
+  "fields": {
+   "name": "Grapes",
+   "category": "fruit",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "69",
+   "protein": "0.7",
+   "carbohydrates": "18.1",
+   "fat": "0.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 36,
+  "fields": {
+   "name": "Watermelon",
+   "category": "fruit",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "30",
+   "protein": "0.6",
+   "carbohydrates": "7.6",
+   "fat": "0.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 37,
+  "fields": {
+   "name": "Guava",
+   "category": "fruit",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "68",
+   "protein": "2.6",
+   "carbohydrates": "14.3",
+   "fat": "1.0",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 38,
+  "fields": {
+   "name": "Strawberries",
+   "category": "fruit",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "32",
+   "protein": "0.7",
+   "carbohydrates": "7.7",
+   "fat": "0.3",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 39,
+  "fields": {
+   "name": "Spinach, raw",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "23",
+   "protein": "2.9",
+   "carbohydrates": "3.6",
+   "fat": "0.4",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 40,
+  "fields": {
+   "name": "Broccoli, cooked",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "35",
+   "protein": "2.4",
+   "carbohydrates": "7.2",
+   "fat": "0.4",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 41,
+  "fields": {
+   "name": "Carrot, raw",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "41",
+   "protein": "0.9",
+   "carbohydrates": "9.6",
+   "fat": "0.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 42,
+  "fields": {
+   "name": "Tomato, raw",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "18",
+   "protein": "0.9",
+   "carbohydrates": "3.9",
+   "fat": "0.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 43,
+  "fields": {
+   "name": "Cucumber, raw",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "15",
+   "protein": "0.7",
+   "carbohydrates": "3.6",
+   "fat": "0.1",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 44,
+  "fields": {
+   "name": "Cauliflower, cooked",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "23",
+   "protein": "1.8",
+   "carbohydrates": "4.1",
+   "fat": "0.5",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 45,
+  "fields": {
+   "name": "Okra (bhindi), cooked",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "22",
+   "protein": "1.9",
+   "carbohydrates": "4.5",
+   "fat": "0.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 46,
+  "fields": {
+   "name": "Onion, raw",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "40",
+   "protein": "1.1",
+   "carbohydrates": "9.3",
+   "fat": "0.1",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 47,
+  "fields": {
+   "name": "Sweet potato, baked",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "90",
+   "protein": "2.0",
+   "carbohydrates": "20.7",
+   "fat": "0.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 48,
+  "fields": {
+   "name": "Green peas, boiled",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "84",
+   "protein": "5.4",
+   "carbohydrates": "15.6",
+   "fat": "0.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 49,
+  "fields": {
+   "name": "Cabbage, raw",
+   "category": "vegetables",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "25",
+   "protein": "1.3",
+   "carbohydrates": "5.8",
+   "fat": "0.1",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 50,
+  "fields": {
+   "name": "Almonds",
+   "category": "nuts",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "579",
+   "protein": "21.2",
+   "carbohydrates": "21.6",
+   "fat": "49.9",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 51,
+  "fields": {
+   "name": "Peanuts",
+   "category": "nuts",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "567",
+   "protein": "25.8",
+   "carbohydrates": "16.1",
+   "fat": "49.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 52,
+  "fields": {
+   "name": "Walnuts",
+   "category": "nuts",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "654",
+   "protein": "15.2",
+   "carbohydrates": "13.7",
+   "fat": "65.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 53,
+  "fields": {
+   "name": "Peanut butter",
+   "category": "nuts",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "588",
+   "protein": "25",
+   "carbohydrates": "20",
+   "fat": "50",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 54,
+  "fields": {
+   "name": "Olive oil",
+   "category": "fats",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "884",
+   "protein": "0",
+   "carbohydrates": "0",
+   "fat": "100",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 55,
+  "fields": {
+   "name": "Vegetable oil",
+   "category": "fats",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "884",
+   "protein": "0",
+   "carbohydrates": "0",
+   "fat": "100",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 56,
+  "fields": {
+   "name": "Ghee",
+   "category": "fats",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "876",
+   "protein": "0.3",
+   "carbohydrates": "0",
+   "fat": "99.5",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 57,
+  "fields": {
+   "name": "Black tea, unsweetened",
+   "category": "beverages",
+   "serving_size": "100",
+   "serving_unit": "ml",
+   "calories": "1",
+   "protein": "0",
+   "carbohydrates": "0.3",
+   "fat": "0",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 58,
+  "fields": {
+   "name": "Orange juice",
+   "category": "beverages",
+   "serving_size": "100",
+   "serving_unit": "ml",
+   "calories": "45",
+   "protein": "0.7",
+   "carbohydrates": "10.4",
+   "fat": "0.2",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 59,
+  "fields": {
+   "name": "Soy milk, unsweetened",
+   "category": "beverages",
+   "serving_size": "100",
+   "serving_unit": "ml",
+   "calories": "33",
+   "protein": "2.9",
+   "carbohydrates": "1.7",
+   "fat": "1.8",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 60,
+  "fields": {
+   "name": "Honey",
+   "category": "other",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "304",
+   "protein": "0.3",
+   "carbohydrates": "82.4",
+   "fat": "0",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 61,
+  "fields": {
+   "name": "Sugar, white",
+   "category": "other",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "387",
+   "protein": "0",
+   "carbohydrates": "100",
+   "fat": "0",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 62,
+  "fields": {
+   "name": "Dark chocolate (70-85%)",
+   "category": "other",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "598",
+   "protein": "7.8",
+   "carbohydrates": "45.9",
+   "fat": "42.6",
+   "is_vegetarian": true,
+   "is_vegan": false,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ },
+ {
+  "model": "nutrition.food",
+  "pk": 63,
+  "fields": {
+   "name": "Hummus",
+   "category": "other",
+   "serving_size": "100",
+   "serving_unit": "g",
+   "calories": "166",
+   "protein": "7.9",
+   "carbohydrates": "14.3",
+   "fat": "9.6",
+   "is_vegetarian": true,
+   "is_vegan": true,
+   "is_halal": true,
+   "is_gluten_free": true
+  }
+ }
+]

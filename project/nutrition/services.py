@@ -26,3 +26,39 @@ class TargetService:
             from .repositories import TargetRepository
             self._repository = TargetRepository()
         return self._repository.save_if_changed(user, targets)
+
+
+class FoodService:
+    """Application layer for food search and nutrient display (FR-23, FR-24)."""
+    MAX_QUANTITY = 10000
+
+    def __init__(self, repository=None):
+        self._repository = repository
+
+    @property
+    def repository(self):
+        if self._repository is None:
+            from .repositories import FoodRepository
+            self._repository = FoodRepository()
+        return self._repository
+
+    def search(self, query):
+        return self.repository.search(query)
+
+    def get_food(self, food_id):
+        """Returns the food, or None if it does not exist."""
+        return self.repository.get(food_id)
+
+    def nutrition_for(self, food, quantity_text):
+        """Validates the quantity typed by the user, then scales the nutrients.
+        Raises ValueError with a message the user can read."""
+        from decimal import Decimal, InvalidOperation
+        try:
+            quantity = Decimal(str(quantity_text).strip())
+        except (InvalidOperation, ValueError):
+            raise ValueError("Enter the quantity as a number.")
+        if not quantity.is_finite() or quantity <= 0:
+            raise ValueError("The quantity must be greater than zero.")
+        if quantity > self.MAX_QUANTITY:
+            raise ValueError(f"The quantity cannot be more than {self.MAX_QUANTITY}.")
+        return quantity, food.nutrition_for(quantity)
