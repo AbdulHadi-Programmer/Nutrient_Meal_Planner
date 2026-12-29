@@ -1,0 +1,10 @@
+{% if not progress.has_target %}
+<div class="callout glass-card incomplete-callout">
+    <div>
+        <p class="eyebrow">No daily targets yet</p>
+        <h2>We can't compare your intake yet</h2>
+        <p>Complete your profile so daily targets can be calculated. Your food log still works in the meantime.</p>
+    </div>
+    <a class="button" href="{% url 'profile' %}">Complete profile</a>
+</div>
+{% endif %}

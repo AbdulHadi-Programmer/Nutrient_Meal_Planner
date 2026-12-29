@@ -1,0 +1,22 @@
+<div class="track-bars">
+    {% for item in progress.items %}
+    <div>
+        <div class="track-row-head">
+            <span>{{ item.label }}</span>
+            <span>{{ item.consumed|floatformat:0 }}{% if item.has_target %} / {{ item.target|floatformat:0 }}{% endif %} {{ item.unit }}</span>
+        </div>
+        <div class="track-bar{% if item.status == 'under' and progress.day_complete %} is-under{% elif item.status == 'over' %} is-over{% endif %}" role="progressbar" aria-label="{{ item.label }} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ item.bar_percent }}">
+            <span style="width: {{ item.bar_percent }}%"></span>
+        </div>
+        {% if item.has_target %}
+            {% if item.status == 'over' %}
+            <p class="track-note is-over">{{ item.over_by|floatformat:0 }} {{ item.unit }} over your target ({{ item.percent }}%)</p>
+            {% else %}
+            <p class="track-note">{{ item.remaining|floatformat:0 }} {{ item.unit }} remaining ({{ item.percent }}% of target)</p>
+            {% endif %}
+        {% else %}
+        <p class="track-note">No target available yet.</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>

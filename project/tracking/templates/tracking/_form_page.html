@@ -1,0 +1,48 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block body_class %}app-shell dashboard-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'tracking/tracking.css' %}">{% endblock %}
+
+{% block content %}
+<div class="app-backdrop" aria-hidden="true">
+    <img src="{% static 'accounts/images/dashboard-bg.jpg' %}" alt="">
+</div>
+
+<section class="dash-shell">
+    <header class="dash-hero glass-card">
+        <div class="dash-hero-copy">
+            <p class="eyebrow">Food tracking</p>
+            <h1>{% block heading %}{% endblock %}</h1>
+            <p class="lede">{% block lede %}{% endblock %}</p>
+        </div>
+    </header>
+
+    <div class="glass-card profile-panel">
+        <form method="post" class="profile-form" novalidate data-interactive>
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+
+            {% if not form.fields.food.queryset.exists %}
+            <div class="form-errors">The food database is empty. Ask an administrator to add foods first.</div>
+            {% endif %}
+
+            <div class="form-grid">
+                {% for field in form %}
+                <div class="field interactive-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+                    {% if field.errors %}<p class="field-error">{{ field.errors|striptags }}</p>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="action-row">
+                <button type="submit">{% block submit_label %}Save{% endblock %}</button>
+                <a class="button button-secondary" href="{% url 'tracking:food_diary' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

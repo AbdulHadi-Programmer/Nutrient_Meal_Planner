@@ -1,0 +1,25 @@
+/* Only what style.css does not already cover. */
+.track-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.track-nav .button{width:auto;min-width:0;padding:10px 16px}
+.track-date{font-weight:700;padding:0 6px}
+.track-bars{display:grid;gap:16px}
+.track-row-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.track-bar{height:14px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden;margin:8px 0 6px}
+.track-bar span{display:block;height:100%;border-radius:999px;background:var(--accent,#2f8f6b);transition:width .4s ease}
+.track-bar.is-under span{background:#edae49}
+.track-bar.is-over span{background:#d1495b}
+.track-note{font-size:.88rem;color:var(--muted,#5f6f66)}
+.track-note.is-over{color:var(--danger,#b3261e);font-weight:600}
+.track-alerts{margin:0;padding-left:1.2em;color:var(--danger,#b3261e)}
+.track-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.track-table th,.track-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line,#dfe8e2);vertical-align:middle}
+.track-table th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5f6f66)}
+.track-table .num{text-align:right;white-space:nowrap}
+.track-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.track-actions .button,.track-actions button{width:auto;min-width:0;padding:8px 14px;font-size:.9rem}
+.track-actions form{width:auto;margin:0}
+.track-empty{text-align:center;padding:28px 12px;color:var(--muted,#5f6f66)}
+.track-panel{padding:clamp(20px,3vw,32px)}
+.track-disclaimer{font-size:.82rem;text-align:center;opacity:.75;margin:6px 0 0}
+@media (max-width:640px){.track-table .hide-sm{display:none}}
+.track-actions button.button-secondary,.day-go{background:transparent;color:var(--ink,#1c3228);border:1.5px solid var(--line-strong,#c9d8ce);box-shadow:none}

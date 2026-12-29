@@ -1,0 +1,10 @@
+<div class="track-nav">
+    <a class="button button-secondary" href="?date={{ prev_day|date:'Y-m-d' }}">&larr; Previous</a>
+    <span class="track-date">{{ day|date:"l, j F Y" }}</span>
+    {% if not is_today %}<a class="button button-secondary" href="?date={{ next_day|date:'Y-m-d' }}">Next &rarr;</a>
+    <a class="button button-secondary" href="?">Today</a>{% endif %}
+    <form method="get" class="inline-form" style="width:auto">
+        <input type="date" name="date" value="{{ day|date:'Y-m-d' }}" aria-label="Pick a date" style="width:auto;padding:9px 12px">
+        <button type="submit" style="width:auto;padding:9px 14px">Go</button>
+    </form>
+</div>

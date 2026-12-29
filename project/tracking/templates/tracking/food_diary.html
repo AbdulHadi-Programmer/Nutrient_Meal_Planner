@@ -1,0 +1,77 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Food diary | Mellow Meals{% endblock %}
+{% block body_class %}app-shell dashboard-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'tracking/tracking.css' %}">{% endblock %}
+
+{% block content %}
+<div class="app-backdrop" aria-hidden="true">
+    <img src="{% static 'accounts/images/dashboard-bg.jpg' %}" alt="">
+</div>
+
+<section class="dash-shell">
+    <header class="dash-hero glass-card">
+        <div class="dash-hero-copy">
+            <p class="eyebrow">Food tracking</p>
+            <h1>Food diary</h1>
+            <p class="lede">Record what you actually ate. A meal plan is only a suggestion until you log it.</p>
+            {% include 'tracking/partials/day_nav.html' %}
+        </div>
+        <div class="action-row">
+            <a class="button" href="{% url 'tracking:add_food_log' %}?date={{ day|date:'Y-m-d' }}">Add food</a>
+            <a class="button button-secondary" href="{% url 'tracking:progress_dashboard' %}?date={{ day|date:'Y-m-d' }}">View progress</a>
+        </div>
+    </header>
+
+    <div class="glass-card track-panel">
+        {% if entries %}
+        <table class="track-table">
+            <thead>
+                <tr>
+                    <th>Food</th><th class="num">Quantity</th><th class="num">kcal</th>
+                    <th class="num hide-sm">Protein</th><th class="num hide-sm">Carbs</th><th class="num hide-sm">Fat</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in entries %}
+                <tr>
+                    <td>{{ entry.food.name }}</td>
+                    <td class="num">{{ entry.quantity|floatformat:"-2" }} {{ entry.food.serving_unit }}</td>
+                    <td class="num">{{ entry.calories|floatformat:0 }}</td>
+                    <td class="num hide-sm">{{ entry.protein|floatformat:1 }} g</td>
+                    <td class="num hide-sm">{{ entry.carbohydrates|floatformat:1 }} g</td>
+                    <td class="num hide-sm">{{ entry.fat|floatformat:1 }} g</td>
+                    <td>
+                        <div class="track-actions">
+                            <a class="button button-secondary" href="{% url 'tracking:edit_food_log' entry.pk %}">Edit</a>
+                            <form method="post" action="{% url 'tracking:delete_food_log' entry.pk %}" onsubmit="return confirm('Delete this entry?');">
+                                {% csrf_token %}
+                                <button type="submit" class="button-secondary">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th>Total</th><th></th>
+                    <th class="num">{{ progress.totals.calories|floatformat:0 }}</th>
+                    <th class="num hide-sm">{{ progress.totals.protein|floatformat:1 }} g</th>
+                    <th class="num hide-sm">{{ progress.totals.carbohydrates|floatformat:1 }} g</th>
+                    <th class="num hide-sm">{{ progress.totals.fat|floatformat:1 }} g</th><th></th>
+                </tr>
+            </tfoot>
+        </table>
+        {% else %}
+        <div class="track-empty">
+            <h2>Nothing logged for this day</h2>
+            <p>Add the foods you ate to see your totals.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <p class="track-disclaimer">Nutrition values are estimates from the food database, not medical advice.</p>
+</section>
+{% endblock %}
