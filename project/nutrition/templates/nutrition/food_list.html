@@ -1,0 +1,40 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Foods | Mellow Meals{% endblock %}
+{% block body_class %}app-shell dashboard-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'nutrition/nutrition.css' %}">{% endblock %}
+
+{% block content %}
+<div class="app-backdrop" aria-hidden="true">
+    <img src="{% static 'accounts/images/dashboard-bg.jpg' %}" alt="">
+</div>
+
+<section class="dash-shell">
+    <div class="glass-card food-card">
+        <p class="eyebrow">Nutrition</p>
+        <h1>Food database</h1>
+        <form method="get" class="food-search">
+            <input type="search" name="q" value="{{ query }}" placeholder="Search by food name" aria-label="Food name">
+            <button type="submit" class="button">Search</button>
+        </form>
+        {% if user.is_staff %}
+        <p><a href="{% url 'admin:nutrition_food_changelist' %}">Manage foods (add, edit, delete)</a></p>
+        {% endif %}
+        <table class="food-table">
+            <tr><th>Name</th><th>Category</th><th>Serving</th><th>Calories</th></tr>
+            {% for food in foods %}
+            <tr>
+                <td><a href="{% url 'food_detail' food.food_id %}">{{ food.name }}</a></td>
+                <td>{{ food.get_category_display }}</td>
+                <td>{{ food.serving_size|floatformat:"-2" }} {{ food.serving_unit }}</td>
+                <td>{{ food.calories|floatformat:"-2" }} kcal</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No food found.</td></tr>
+            {% endfor %}
+        </table>
+        <p><a href="{% url 'targets' %}">Back to daily targets</a></p>
+    </div>
+</section>
+{% endblock %}

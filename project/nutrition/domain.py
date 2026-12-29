@@ -34,7 +34,7 @@ ACTIVITY_MULTIPLIERS = {
 # Safety limits (enforced in the domain layer, per the project spec)
 MIN_CALORIES = {Sex.MALE: 1500, Sex.FEMALE: 1200}
 MAX_DAILY_DEFICIT = 1000
-MAX_DAILY_SURPLUS = 500
+MAX_DAILY_SURPLUS = 700
 MAX_WEEKLY_RATE_KG = 1.0
 KCAL_PER_KG = 7700
 

@@ -1,0 +1,30 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Food details | Mellow Meals{% endblock %}
+{% block body_class %}app-shell dashboard-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'nutrition/nutrition.css' %}">{% endblock %}
+
+{% block content %}
+<div class="app-backdrop" aria-hidden="true">
+    <img src="{% static 'accounts/images/dashboard-bg.jpg' %}" alt="">
+</div>
+
+<section class="dash-shell">
+    <div class="glass-card food-card">
+        <p class="eyebrow">{{ food.get_category_display }}</p>
+        <h1>{{ food.name }}</h1>
+        <p>Values per {{ food.serving_size|floatformat:"-2" }} {{ food.serving_unit }}</p>
+        <table class="food-table">
+            <tr><th>Calories</th><td>{{ food.calories|floatformat:"-2" }} kcal</td></tr>
+            <tr><th>Protein</th><td>{{ food.protein|floatformat:"-2" }} g</td></tr>
+            <tr><th>Carbohydrates</th><td>{{ food.carbohydrates|floatformat:"-2" }} g</td></tr>
+            <tr><th>Fat</th><td>{{ food.fat|floatformat:"-2" }} g</td></tr>
+        </table>
+        <p>
+            {% if food.is_vegetarian %}Vegetarian. {% endif %}{% if food.is_vegan %}Vegan. {% endif %}{% if food.is_halal %}Halal. {% endif %}{% if food.is_gluten_free %}Gluten-free.{% endif %}
+        </p>
+        <p><a href="{% url 'food_list' %}">Back to foods</a></p>
+    </div>
+</section>
+{% endblock %}

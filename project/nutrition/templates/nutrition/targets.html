@@ -99,6 +99,7 @@
                 <a class="button{% if key != formula %} button-secondary{% endif %}" href="?formula={{ key }}">{{ label }}</a>
                 {% endfor %}
             </div>
+            <a class="button button-secondary" href="{% url 'food_list' %}">Search foods</a>
             <a class="button button-secondary" href="{% url 'dashboard' %}">Back to dashboard</a>
         </div>
     </div>

@@ -1,10 +1,11 @@
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 from accounts.models import Profile
 
 from .adapters import metrics_from_profile
 from .factories import build_calculator
+from .repositories import FoodRepository
 from .services import TargetService
 
 FORMULAS = {"mifflin": "Mifflin-St Jeor", "harris": "Harris-Benedict"}
@@ -36,3 +37,20 @@ def targets_view(request):
         "formula": formula,
         "formulas": FORMULAS,
     })
+
+
+@login_required
+def food_list_view(request):
+    """FR-23: search foods by name. An empty search shows every food."""
+    query = request.GET.get("q", "").strip()
+    return render(request, "nutrition/food_list.html", {
+        "foods": FoodRepository().search(query),
+        "query": query,
+    })
+
+
+@login_required
+def food_detail_view(request, food_id):
+    """FR-24: nutritional details of one food."""
+    food = get_object_or_404(FoodRepository().all(), pk=food_id)
+    return render(request, "nutrition/food_detail.html", {"food": food})

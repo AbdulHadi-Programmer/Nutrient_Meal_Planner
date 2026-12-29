@@ -30,3 +30,9 @@
 /* Safety note: own padding so it matches the other cards */
 .safety-note{padding:26px 36px}
 .safety-note .target-notes{margin:8px 0 0;padding-left:1.2em}
+
+/* Food pages */
+.food-card{padding:26px 36px;overflow-x:auto}
+.food-search{display:flex;gap:10px;margin:14px 0}
+.food-table{width:100%;border-collapse:collapse;margin:12px 0}
+.food-table th,.food-table td{text-align:left;padding:10px;border-bottom:1px solid rgba(0,0,0,.1)}
